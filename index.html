@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English A1 — Learn English</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8fc;--surface:#ffffff;--surface2:#f0f2f8;--border:#e2e6f0;
+  --primary:#4a7cf7;--primary-dark:#2d5be3;--accent:#34c79a;
+  --text:#1a1d2e;--text2:#5a6278;--text3:#8891a8;
+  --red:#f25c5c;--yellow:#f9c846;--shadow:0 2px 12px rgba(0,0,0,.08);
+  --radius:14px;--fs:16px;
+}
+[data-theme="paper"]{
+  --bg:#f4f1eb;--surface:#fdfbf7;--surface2:#ece8df;--border:#d4ccc0;
+  --primary:#5a7fd4;--accent:#3aaa84;
+  --text:#2c2520;--text2:#5e5246;--text3:#9a8e84;--shadow:0 2px 10px rgba(0,0,0,.07);
+}
+[data-theme="dark"]{
+  --bg:#12141f;--surface:#1c1f30;--surface2:#252840;--border:#2e3248;
+  --primary:#6b9df7;--accent:#3fd4a5;
+  --text:#e8eaf6;--text2:#9ea8c8;--text3:#5c6484;--shadow:0 2px 12px rgba(0,0,0,.4);
+}
+html{font-size:var(--fs)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;transition:background .3s,color .3s}
+
+/* HEADER */
+#header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.25rem;display:flex;align-items:center;gap:.75rem;height:56px;box-shadow:var(--shadow)}
+#header h1{font-size:1.1rem;font-weight:700;color:var(--primary);white-space:nowrap;flex-shrink:0}
+#search-bar{flex:1;position:relative;max-width:380px}
+#search-bar input{width:100%;border:1.5px solid var(--border);border-radius:999px;padding:.45rem 1rem .45rem 2.2rem;font-size:.9rem;background:var(--surface2);color:var(--text);outline:none;transition:border .2s}
+#search-bar input:focus{border-color:var(--primary)}
+#search-bar .si{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:.95rem}
+#header-actions{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--text2);padding:.4rem;border-radius:8px;font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.icon-btn:hover{background:var(--surface2);color:var(--primary)}
+#daily-word-badge{font-size:.75rem;background:var(--accent);color:#fff;border-radius:999px;padding:.2rem .6rem;font-weight:600;cursor:pointer;white-space:nowrap}
+
+/* LAYOUT */
+#app{display:flex;flex:1;overflow:hidden;height:calc(100vh - 56px)}
+
+/* SIDEBAR */
+#sidebar{width:240px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+#sidebar-top{padding:.75rem;border-bottom:1px solid var(--border)}
+.sidebar-section{padding:.5rem .75rem .25rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
+.nav-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:10px;margin:.1rem .5rem;cursor:pointer;font-size:.875rem;color:var(--text2);transition:background .15s,color .15s;border:none;background:none;width:calc(100% - 1rem);text-align:left}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--primary);color:#fff;font-weight:600}
+.nav-item .ni{width:1.2rem;text-align:center;flex-shrink:0}
+.nav-item .nb{font-size:.72rem;margin-left:auto;background:var(--surface2);border-radius:999px;padding:.1rem .45rem;color:var(--text3)}
+.nav-item.active .nb{background:rgba(255,255,255,.25);color:#fff}
+.progress-dot{width:6px;height:6px;border-radius:50%;background:var(--border);margin-left:auto;flex-shrink:0}
+.progress-dot.done{background:var(--accent)}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;padding:1.5rem}
+
+/* TABS */
+.tab-bar{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab-btn{border:none;background:var(--surface2);color:var(--text2);border-radius:999px;padding:.4rem .9rem;font-size:.82rem;cursor:pointer;transition:background .15s,color .15s;font-weight:500}
+.tab-btn:hover{background:var(--border)}
+.tab-btn.active{background:var(--primary);color:#fff;font-weight:600}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.card h2{font-size:1.15rem;font-weight:700;margin-bottom:.75rem;color:var(--text)}
+.card h3{font-size:.95rem;font-weight:600;margin:.75rem 0 .4rem;color:var(--primary)}
+.card p,.card li{font-size:.9rem;line-height:1.65;color:var(--text2)}
+.card ul,.card ol{padding-left:1.25rem}
+.card ul li,.card ol li{margin-bottom:.3rem}
+
+/* GRAMMAR */
+.grammar-rule{background:var(--surface2);border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:.65rem 1rem;margin:.5rem 0;font-size:.88rem;font-family:'Courier New',monospace;color:var(--text)}
+.example-row{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid var(--border)}
+.example-row:last-child{border-bottom:none}
+.example-en{flex:1;font-size:.88rem;color:var(--text)}
+.speak-btn{background:none;border:none;cursor:pointer;color:var(--primary);font-size:.95rem;padding:.2rem .3rem;border-radius:6px;flex-shrink:0;transition:background .15s}
+.speak-btn:hover{background:var(--surface2)}
+
+/* VOCABULARY */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.85rem}
+.vocab-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;transition:box-shadow .2s}
+.vocab-card:hover{box-shadow:0 4px 20px rgba(74,124,247,.13)}
+.vocab-word{font-size:1.05rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.vocab-pos{font-size:.72rem;background:var(--primary);color:#fff;border-radius:999px;padding:.1rem .45rem;font-weight:600}
+.vocab-def{font-size:.83rem;color:var(--text2);margin:.35rem 0 .2rem}
+.vocab-ex{font-size:.8rem;color:var(--text3);font-style:italic}
+.vocab-actions{display:flex;align-items:center;gap:.4rem;margin-top:.6rem}
+.fav-btn{background:none;border:1px solid var(--border);border-radius:999px;padding:.2rem .6rem;font-size:.75rem;cursor:pointer;color:var(--text3);transition:all .15s}
+.fav-btn:hover,.fav-btn.active{border-color:var(--yellow);color:var(--yellow);background:rgba(249,200,70,.08)}
+
+/* PREPOSITIONS & WH */
+.ref-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.ref-table th{text-align:left;padding:.5rem .75rem;background:var(--surface2);font-weight:600;color:var(--text);border-bottom:2px solid var(--border)}
+.ref-table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.ref-table tr:last-child td{border-bottom:none}
+.pattern-box{display:inline-block;background:var(--primary);color:#fff;border-radius:6px;padding:.15rem .5rem;font-size:.75rem;font-weight:600;white-space:nowrap}
+
+/* FLASHCARD */
+.flashcard-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.flashcard-modal{background:var(--surface);border-radius:20px;width:100%;max-width:480px;padding:2rem;position:relative}
+.flashcard-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text3)}
+.flashcard{perspective:1000px;margin:1rem 0}
+.flashcard-inner{position:relative;width:100%;min-height:160px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.flashcard-inner.flipped{transform:rotateY(180deg)}
+.flashcard-front,.flashcard-back{position:absolute;width:100%;min-height:160px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:1.5rem;text-align:center}
+.flashcard-front{background:var(--primary);color:#fff;font-size:1.3rem;font-weight:700}
+.flashcard-back{background:var(--accent);color:#fff;transform:rotateY(180deg);font-size:1rem}
+.fc-actions{display:flex;gap:.75rem;justify-content:center;margin-top:.75rem}
+.fc-btn{flex:1;padding:.65rem;border:none;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+.fc-btn.wrong{background:var(--red);color:#fff}
+.fc-btn.right{background:var(--accent);color:#fff}
+.fc-progress{font-size:.85rem;color:var(--text3);text-align:center;margin-bottom:.5rem}
+.mc-option{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:.7rem 1rem;margin:.35rem 0;text-align:left;cursor:pointer;font-size:.9rem;color:var(--text);transition:all .15s}
+.mc-option:hover{border-color:var(--primary);background:rgba(74,124,247,.06)}
+.mc-option.correct{border-color:var(--accent);background:rgba(52,199,154,.1);color:var(--accent)}
+.mc-option.wrong{border-color:var(--red);background:rgba(242,92,92,.1);color:var(--red)}
+
+/* NOTES */
+.notes-area{width:100%;min-height:200px;border:1.5px solid var(--border);border-radius:12px;padding:1rem;font-size:.9rem;background:var(--surface2);color:var(--text);resize:vertical;outline:none;font-family:inherit;line-height:1.65;transition:border .2s}
+.notes-area:focus{border-color:var(--primary)}
+
+/* SEARCH RESULTS */
+.search-result{padding:.75rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.search-result:hover{background:var(--surface2)}
+.sr-word{font-weight:600;font-size:.95rem;color:var(--text)}
+.sr-meta{font-size:.78rem;color:var(--text3);margin-top:.15rem}
+
+/* PROGRESS BAR */
+.progress-bar-wrap{background:var(--surface2);border-radius:999px;height:6px;overflow:hidden;margin:.5rem 0}
+.progress-bar-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:var(--bg);padding:.65rem 1.1rem;border-radius:10px;font-size:.85rem;font-weight:500;z-index:300;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ESSENTIALS */
+.essential-chip{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.3rem .7rem;margin:.2rem;font-size:.82rem;color:var(--text2)}
+.essential-chip strong{color:var(--primary)}
+.verb-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.verb-table th,.verb-table td{padding:.4rem .6rem;border:1px solid var(--border);text-align:left}
+.verb-table th{background:var(--surface2);font-weight:600;color:var(--text)}
+.verb-table td{color:var(--text2)}
+
+/* FAVOURITES */
+.fav-empty{text-align:center;padding:3rem;color:var(--text3)}
+.fav-empty .fe-icon{font-size:2.5rem;margin-bottom:.75rem}
+
+/* MOBILE */
+@media(max-width:680px){
+  #sidebar{display:none}
+  #mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:100;padding:.3rem 0 .5rem}
+  .mn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;cursor:pointer;padding:.3rem;font-size:.65rem;color:var(--text3);border:none;background:none;transition:color .15s}
+  .mn-item.active,.mn-item:hover{color:var(--primary)}
+  .mn-icon{font-size:1.2rem}
+  #main{padding:1rem;margin-bottom:65px}
+  .vocab-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:681px){#mobile-nav{display:none}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <h1>📚 English A1</h1>
+  <div id="search-bar">
+    <span class="si">🔍</span>
+    <input type="text" id="search-input" placeholder="Search words…" autocomplete="off">
+  </div>
+  <div id="header-actions">
+    <span id="daily-word-badge" title="Word of the Day">⭐ Word</span>
+    <button class="icon-btn" id="font-btn" title="Font Size">Aa</button>
+    <button class="icon-btn" id="theme-btn" title="Theme: Light">🌙</button>
+  </div>
+</div>
+
+<div id="app">
+  <nav id="sidebar">
+    <div id="sidebar-top">
+      <div style="font-size:.8rem;color:var(--text3);margin-bottom:.25rem">Your Progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="overall-progress" style="width:0%"></div></div>
+      <div style="font-size:.75rem;color:var(--text3)" id="overall-pct">0% complete</div>
+    </div>
+    <div class="sidebar-section">Chapters</div>
+    <div id="chapter-nav"></div>
+    <div class="sidebar-section" style="margin-top:.5rem">Reference</div>
+    <button class="nav-item" onclick="showView('wh')"><span class="ni">❓</span>W/H Questions</button>
+    <button class="nav-item" onclick="showView('prep')"><span class="ni">🔗</span>Prepositions</button>
+    <button class="nav-item" onclick="showView('essentials')"><span class="ni">✨</span>A1 Essentials</button>
+    <div class="sidebar-section" style="margin-top:.5rem">My Stuff</div>
+    <button class="nav-item" onclick="showView('favourites')"><span class="ni">⭐</span>Favourites <span class="nb" id="fav-count">0</span></button>
+    <button class="nav-item" onclick="showView('history')"><span class="ni">🕐</span>Search History</button>
+    <div style="height:1rem"></div>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<nav id="mobile-nav">
+  <button class="mn-item" onclick="showView('chapter',0)"><span class="mn-icon">📖</span>Learn</button>
+  <button class="mn-item" onclick="showView('wh')"><span class="mn-icon">❓</span>W/H</button>
+  <button class="mn-item" onclick="showView('prep')"><span class="mn-icon">🔗</span>Prep</button>
+  <button class="mn-item" onclick="showView('essentials')"><span class="mn-icon">✨</span>More</button>
+  <button class="mn-item" onclick="showView('favourites')"><span class="mn-icon">⭐</span>Favs</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+const DATA = {
+chapters: [
+{
+  id:0,title:"Hello! Greetings & Introductions",icon:"👋",
+  grammar:[
+    {heading:"The verb 'to be' — Positive",rule:"I am / You are / He·She·It is / We·You·They are",
+     examples:["I am Mya Mya.","You are a student.","He is from England.","She is happy.","We are friends.","They are teachers."]},
+    {heading:"The verb 'to be' — Negative",rule:"am not / are not (aren't) / is not (isn't)",
+     examples:["I am not from France. I am from Spain.","He is not a doctor. He is a teacher.","They are not sad. They are happy."]},
+    {heading:"Yes / No Questions",rule:"Am I…? / Are you…? / Is he/she/it…?",
+     examples:["Are you a student? — Yes, I am. / No, I'm not.","Is she your teacher? — Yes, she is. / No, she isn't.","Are they from London? — Yes, they are."]},
+    {heading:"Personal Pronouns",rule:"I · you · he · she · it · we · they",
+     examples:["I am Zaw Zaw. He is my brother.","She is my sister. We are family.","It is a book. They are books."]}
+  ],
+  vocabulary:[
+    {w:"hello",pos:"excl",def:"a greeting when you meet someone",ex:"Hello! How are you?"},
+    {w:"goodbye",pos:"excl",def:"what you say when you leave",ex:"Goodbye! See you tomorrow!"},
+    {w:"hi",pos:"excl",def:"informal greeting",ex:"Hi! I am Kyaw Kyaw."},
+    {w:"bye",pos:"excl",def:"informal farewell",ex:"Bye! Have a great day!"},
+    {w:"name",pos:"noun",def:"what you are called",ex:"My name is Aye Aye."},
+    {w:"student",pos:"noun",def:"a person who studies",ex:"She is a good student."},
+    {w:"teacher",pos:"noun",def:"a person who teaches",ex:"He is my English teacher."},
+    {w:"friend",pos:"noun",def:"a person you like and know well",ex:"Mya Mya is my best friend."},
+    {w:"please",pos:"adv",def:"used to be polite",ex:"A coffee, please."},
+    {w:"thank you",pos:"phrase",def:"expression of gratitude",ex:"Thank you very much!"},
+    {w:"sorry",pos:"excl",def:"apology expression",ex:"Sorry, I am late."},
+    {w:"yes",pos:"adv",def:"affirmative answer",ex:"Yes, I am a student."},
+    {w:"no",pos:"adv",def:"negative answer",ex:"No, I am not a teacher."},
+    {w:"nice",pos:"adj",def:"pleasant, good",ex:"Nice to meet you!"},
+    {w:"meet",pos:"verb",def:"to see someone for the first time",ex:"It is nice to meet you."},
+    {w:"from",pos:"prep",def:"shows origin/place",ex:"I am from Brazil."},
+    {w:"country",pos:"noun",def:"a nation with its own government",ex:"England is a beautiful country."},
+    {w:"city",pos:"noun",def:"a large town",ex:"I live in a big city."},
+    {w:"today",pos:"adv",def:"on this day",ex:"Today is Monday."},
+    {w:"morning",pos:"noun",def:"the part of the day before noon",ex:"Good morning!"}
+  ],
+  functionWords:["I","you","he","she","it","we","they","am","is","are","not","a","an"],
+  examQuestions:[
+    {type:"mc",q:"Which is correct?",options:["I am a student.","I is a student.","I are a student.","Me am a student."],ans:0},
+    {type:"mc",q:"How do you greet someone in the morning?",options:["Good night","Good morning","Goodbye","Sorry"],ans:1},
+    {type:"fill",q:"She ___ from England.",ans:"is"},
+    {type:"fill",q:"They ___ not happy.",ans:"are"},
+    {type:"mc",q:"Are you a teacher? — ___, I'm not.",options:["Yes","No","Not","Is"],ans:1}
+  ]
+},
+{
+  id:1,title:"Describing People & Things",icon:"👤",
+  grammar:[
+    {heading:"Articles: a / an / the",rule:"a + consonant sound · an + vowel sound · the = specific",
+     examples:["I have a book.","She is an engineer.","The book is on the table.","He is a teacher. The teacher is kind."]},
+    {heading:"Adjectives",rule:"Adjective comes BEFORE the noun: a big house / an old car",
+     examples:["She has long hair.","He is a tall man.","It is a beautiful day.","They have small children."]},
+    {heading:"Plural Nouns",rule:"Most nouns + s. Words ending -ch, -sh, -x, -s + es. Irregular: man→men, woman→women, child→children",
+     examples:["one book → two books","one box → three boxes","one man → two men","one child → many children"]},
+    {heading:"This / That / These / Those",rule:"this = near singular · that = far singular · these = near plural · those = far plural",
+     examples:["This is my pen.","That is her bag.","These are my books.","Those are his shoes."]}
+  ],
+  vocabulary:[
+    {w:"tall",pos:"adj",def:"having great height",ex:"He is very tall."},
+    {w:"short",pos:"adj",def:"not tall",ex:"She is short."},
+    {w:"big",pos:"adj",def:"large in size",ex:"It is a big house."},
+    {w:"small",pos:"adj",def:"little in size",ex:"She has a small dog."},
+    {w:"old",pos:"adj",def:"having lived for a long time",ex:"He is an old man."},
+    {w:"young",pos:"adj",def:"not old",ex:"She is young and energetic."},
+    {w:"beautiful",pos:"adj",def:"very attractive",ex:"What a beautiful day!"},
+    {w:"ugly",pos:"adj",def:"not attractive",ex:"He thinks the painting is ugly."},
+    {w:"happy",pos:"adj",def:"feeling pleasure and joy",ex:"The children are happy."},
+    {w:"sad",pos:"adj",def:"feeling unhappy",ex:"She is sad today."},
+    {w:"tired",pos:"adj",def:"needing rest",ex:"I am tired after work."},
+    {w:"hungry",pos:"adj",def:"needing food",ex:"Are you hungry?"},
+    {w:"hair",pos:"noun",def:"the threads growing on your head",ex:"She has long brown hair."},
+    {w:"eye",pos:"noun",def:"the organ used for seeing",ex:"He has blue eyes."},
+    {w:"man",pos:"noun",def:"an adult male person",ex:"The man is a doctor."},
+    {w:"woman",pos:"noun",def:"an adult female person",ex:"The woman is a nurse."},
+    {w:"boy",pos:"noun",def:"a male child",ex:"The boy is seven years old."},
+    {w:"girl",pos:"noun",def:"a female child",ex:"The girl has curly hair."},
+    {w:"person",pos:"noun",def:"a human being",ex:"She is a kind person."},
+    {w:"people",pos:"noun",def:"more than one person",ex:"Many people live here."}
+  ],
+  functionWords:["a","an","the","this","that","these","those","very","quite","so"],
+  examQuestions:[
+    {type:"mc",q:"'an' goes before which word?",options:["big book","orange","car","house"],ans:1},
+    {type:"fill",q:"She is ___ engineer. (a/an)",ans:"an"},
+    {type:"mc",q:"The plural of 'child' is:",options:["childs","childes","children","child"],ans:2},
+    {type:"fill",q:"___ are my books. (near, plural)",ans:"These"},
+    {type:"mc",q:"Adjective position: which is correct?",options:["a house big","big a house","a big house","house big a"],ans:2}
+  ]
+},
+{
+  id:2,title:"My Family & Possessives",icon:"👨‍👩‍👧",
+  grammar:[
+    {heading:"Possessive Adjectives",rule:"my · your · his · her · its · our · their",
+     examples:["This is my book.","What is your name?","His car is red.","Her sister is a doctor.","Our teacher is kind.","Their dog is big."]},
+    {heading:"Possessive 's (apostrophe s)",rule:"Person + 's + noun = belonging",
+     examples:["Zaw Zaw's book is on the table.","My sister's name is Phyu Phyu.","The dog's name is Rex."]},
+    {heading:"have / has",rule:"I·you·we·they HAVE · he·she·it HAS",
+     examples:["I have two brothers.","She has a dog.","We have a big family.","He has brown eyes.","Do you have a pen? — Yes, I do."]},
+    {heading:"Numbers 1–100",rule:"1–12 are unique words. 13–19 end in -teen. 20,30…90 end in -ty. 21 = twenty-one",
+     examples:["I am twenty-three years old.","She has two children.","There are thirty students.","He is fifty-five years old."]}
+  ],
+  vocabulary:[
+    {w:"mother",pos:"noun",def:"female parent",ex:"My mother is a nurse."},
+    {w:"father",pos:"noun",def:"male parent",ex:"My father is a teacher."},
+    {w:"sister",pos:"noun",def:"female sibling",ex:"I have one sister."},
+    {w:"brother",pos:"noun",def:"male sibling",ex:"Her brother is tall."},
+    {w:"grandmother",pos:"noun",def:"mother's or father's mother",ex:"My grandmother is 75."},
+    {w:"grandfather",pos:"noun",def:"mother's or father's father",ex:"Grandfather tells great stories."},
+    {w:"daughter",pos:"noun",def:"female child",ex:"Their daughter is three."},
+    {w:"son",pos:"noun",def:"male child",ex:"They have one son."},
+    {w:"aunt",pos:"noun",def:"parent's sister",ex:"My aunt lives in Paris."},
+    {w:"uncle",pos:"noun",def:"parent's brother",ex:"Uncle Ko Tun is funny."},
+    {w:"cousin",pos:"noun",def:"child of your aunt or uncle",ex:"I have five cousins."},
+    {w:"wife",pos:"noun",def:"female partner in marriage",ex:"His wife is a doctor."},
+    {w:"husband",pos:"noun",def:"male partner in marriage",ex:"Her husband works in London."},
+    {w:"baby",pos:"noun",def:"a very young child",ex:"The baby is sleeping."},
+    {w:"age",pos:"noun",def:"how old someone is",ex:"What is your age?"},
+    {w:"old",pos:"adj",def:"used in asking age",ex:"How old are you?"},
+    {w:"year",pos:"noun",def:"a period of 12 months",ex:"She is six years old."},
+    {w:"family",pos:"noun",def:"group of related people",ex:"I love my family."},
+    {w:"married",pos:"adj",def:"having a husband or wife",ex:"Are your parents married?"},
+    {w:"only",pos:"adj",def:"just one, no others",ex:"I am an only child."}
+  ],
+  functionWords:["my","your","his","her","its","our","their","'s","have","has"],
+  examQuestions:[
+    {type:"mc",q:"'She ___ a brother.'",options:["have","has","is","are"],ans:1},
+    {type:"fill",q:"This is ___ (Zaw Zaw) book. Use possessive.",ans:"Zaw Zaw's"},
+    {type:"mc",q:"'___ parents are teachers.' (we)",options:["My","Our","Their","Your"],ans:1},
+    {type:"fill",q:"I ___ two sisters and one brother.",ans:"have"},
+    {type:"mc",q:"How do you say 25?",options:["two-five","twentyfive","twenty-five","two and five"],ans:2}
+  ]
+},
+{
+  id:3,title:"My Home & Places",icon:"🏠",
+  grammar:[
+    {heading:"There is / There are",rule:"There is + singular · There are + plural · ? Is there…? / Are there…?",
+     examples:["There is a sofa in the living room.","There are three bedrooms.","Is there a garden? — Yes, there is.","Are there any chairs? — No, there aren't."]},
+    {heading:"Prepositions of Place",rule:"in (inside) · on (surface) · at (point/location) · next to · between · behind · in front of · near · above · below",
+     examples:["The book is on the table.","The cat is in the box.","She is at school.","The lamp is next to the sofa.","The bank is between the café and the supermarket."]},
+    {heading:"Imperatives",rule:"Use the base verb. For positive: Open the door. For negative: Don't close the window.",
+     examples:["Come in, please!","Don't touch that.","Sit down.","Open your books."]}
+  ],
+  vocabulary:[
+    {w:"house",pos:"noun",def:"a building where people live",ex:"They have a big house."},
+    {w:"flat",pos:"noun",def:"an apartment",ex:"I live in a flat."},
+    {w:"room",pos:"noun",def:"a space with walls in a building",ex:"The flat has four rooms."},
+    {w:"kitchen",pos:"noun",def:"room where you cook food",ex:"The kitchen is small."},
+    {w:"bedroom",pos:"noun",def:"room where you sleep",ex:"I have my own bedroom."},
+    {w:"bathroom",pos:"noun",def:"room with a bath/shower and toilet",ex:"There is one bathroom."},
+    {w:"living room",pos:"noun",def:"main room for relaxing",ex:"The sofa is in the living room."},
+    {w:"garden",pos:"noun",def:"an area of land with plants",ex:"They have a lovely garden."},
+    {w:"door",pos:"noun",def:"the entrance to a room or building",ex:"Please close the door."},
+    {w:"window",pos:"noun",def:"a glass opening in a wall",ex:"Open the window, please."},
+    {w:"table",pos:"noun",def:"furniture with a flat top and legs",ex:"The book is on the table."},
+    {w:"chair",pos:"noun",def:"furniture for sitting",ex:"Sit on the chair."},
+    {w:"sofa",pos:"noun",def:"a comfortable seat for several people",ex:"We sit on the sofa."},
+    {w:"bed",pos:"noun",def:"furniture for sleeping",ex:"The bed is very comfortable."},
+    {w:"lamp",pos:"noun",def:"a light you can move",ex:"The lamp is on the desk."},
+    {w:"floor",pos:"noun",def:"the surface you walk on",ex:"The cat is on the floor."},
+    {w:"wall",pos:"noun",def:"the sides of a room",ex:"There are pictures on the wall."},
+    {w:"address",pos:"noun",def:"where a building is located",ex:"What is your address?"},
+    {w:"near",pos:"prep",def:"not far away",ex:"My school is near my house."},
+    {w:"next to",pos:"prep",def:"immediately beside",ex:"The park is next to the school."}
+  ],
+  functionWords:["in","on","at","next to","between","behind","near","above","below","there is","there are"],
+  examQuestions:[
+    {type:"mc",q:"'___ a table in the kitchen.'",options:["There are","There is","Is there","There has"],ans:1},
+    {type:"fill",q:"The cat is ___ the box. (inside)",ans:"in"},
+    {type:"mc",q:"'Are there two bedrooms?' — '___, there are.'",options:["No","Yes","Not","Is"],ans:1},
+    {type:"fill",q:"The café is ___ to the bank.",ans:"next"},
+    {type:"mc",q:"Which is a preposition of place?",options:["happy","between","quickly","because"],ans:1}
+  ]
+},
+{
+  id:4,title:"Daily Routines & Present Simple",icon:"⏰",
+  grammar:[
+    {heading:"Present Simple — Positive",rule:"I/You/We/They + base verb · He/She/It + verb + s/es",
+     examples:["I wake up at 7 o'clock.","She works in a hospital.","They eat lunch at noon.","He watches TV in the evening."]},
+    {heading:"Present Simple — Negative",rule:"I/You/We/They don't + verb · He/She/It doesn't + verb",
+     examples:["I don't drink coffee.","She doesn't eat meat.","They don't have a car.","He doesn't work on Sundays."]},
+    {heading:"Present Simple — Questions",rule:"Do I/you/we/they + verb? · Does he/she/it + verb?",
+     examples:["Do you like tea? — Yes, I do.","Does she work here? — No, she doesn't.","Do they have children? — Yes, they do."]},
+    {heading:"Adverbs of Frequency",rule:"always(100%) usually(80%) often(60%) sometimes(40%) rarely(20%) never(0%) — go BEFORE the main verb, AFTER 'to be'",
+     examples:["I always brush my teeth.","She usually drinks coffee.","He is often late.","They never eat fast food."]}
+  ],
+  vocabulary:[
+    {w:"wake up",pos:"phrasal v",def:"to stop sleeping",ex:"I wake up at 6 every morning."},
+    {w:"get up",pos:"phrasal v",def:"to get out of bed",ex:"She gets up at 7 o'clock."},
+    {w:"have breakfast",pos:"phrase",def:"to eat the morning meal",ex:"He has breakfast at 8."},
+    {w:"go to work",pos:"phrase",def:"to travel to your job",ex:"She goes to work by bus."},
+    {w:"start",pos:"verb",def:"to begin",ex:"Work starts at 9 am."},
+    {w:"finish",pos:"verb",def:"to end, complete",ex:"School finishes at 3 pm."},
+    {w:"lunch",pos:"noun",def:"meal in the middle of the day",ex:"I have lunch at 1 o'clock."},
+    {w:"dinner",pos:"noun",def:"main evening meal",ex:"We eat dinner at 7 pm."},
+    {w:"sleep",pos:"verb",def:"to rest with eyes closed",ex:"I sleep eight hours a night."},
+    {w:"always",pos:"adv",def:"100% of the time",ex:"I always drink water."},
+    {w:"usually",pos:"adv",def:"most of the time",ex:"She usually walks to school."},
+    {w:"often",pos:"adv",def:"many times",ex:"He often reads at night."},
+    {w:"sometimes",pos:"adv",def:"at some times but not always",ex:"We sometimes eat out."},
+    {w:"never",pos:"adv",def:"not at any time",ex:"I never smoke."},
+    {w:"every",pos:"adj",def:"all, each time",ex:"I exercise every day."},
+    {w:"day",pos:"noun",def:"a 24-hour period",ex:"I work five days a week."},
+    {w:"week",pos:"noun",def:"seven days",ex:"She works four days a week."},
+    {w:"morning",pos:"noun",def:"the time before midday",ex:"I run in the morning."},
+    {w:"evening",pos:"noun",def:"the time after afternoon",ex:"We watch TV in the evening."},
+    {w:"night",pos:"noun",def:"the dark part of the day",ex:"I go to bed at night."}
+  ],
+  functionWords:["do","does","don't","doesn't","always","usually","often","sometimes","never","every"],
+  examQuestions:[
+    {type:"mc",q:"'She ___ (not eat) meat.'",options:["don't eat","doesn't eat","isn't eat","not eats"],ans:1},
+    {type:"fill",q:"He ___ to work at 8 am. (go)",ans:"goes"},
+    {type:"mc",q:"Where does 'always' go in: 'I am always happy'?",options:["Before am","After am","At the end","Before I"],ans:1},
+    {type:"fill",q:"___ you like coffee? Yes, I ___.",ans:"Do / do"},
+    {type:"mc",q:"'He watch____ TV every night.'",options:["","s","es","ing"],ans:1}
+  ]
+},
+{
+  id:5,title:"Food & Drink",icon:"🍎",
+  grammar:[
+    {heading:"Countable vs Uncountable Nouns",rule:"Countable: can count — a/an, plural. Uncountable: cannot count — no a/an, no plural",
+     examples:["I have an apple. / I have three apples. (countable)","I have some water. / I have some rice. (uncountable)","How many apples? / How much water?"]},
+    {heading:"some / any",rule:"some = positive sentences & offers. any = negative sentences & questions",
+     examples:["I have some bread.","Do you have any milk?","There aren't any eggs.","Would you like some tea?"]},
+    {heading:"How much / How many",rule:"How much + uncountable · How many + countable (plural)",
+     examples:["How much sugar do you need?","How many eggs do we have?","How much does it cost?","How many people are there?"]}
+  ],
+  vocabulary:[
+    {w:"apple",pos:"noun",def:"a round fruit, red or green",ex:"I eat an apple every day."},
+    {w:"banana",pos:"noun",def:"a long yellow fruit",ex:"Monkeys like bananas."},
+    {w:"bread",pos:"noun",def:"food made from flour (uncountable)",ex:"I buy bread every morning."},
+    {w:"milk",pos:"noun",def:"white liquid from cows (uncountable)",ex:"Children drink milk."},
+    {w:"water",pos:"noun",def:"a clear liquid to drink (uncountable)",ex:"Drink more water!"},
+    {w:"coffee",pos:"noun",def:"a hot dark drink",ex:"I drink coffee in the morning."},
+    {w:"tea",pos:"noun",def:"a hot drink made from leaves",ex:"She drinks tea with milk."},
+    {w:"egg",pos:"noun",def:"oval food from a chicken",ex:"I have two eggs for breakfast."},
+    {w:"meat",pos:"noun",def:"food from animals (uncountable)",ex:"They don't eat meat."},
+    {w:"fish",pos:"noun",def:"an animal that lives in water; also food",ex:"We eat fish on Fridays."},
+    {w:"rice",pos:"noun",def:"small white grains, staple food (uncountable)",ex:"Rice and vegetables is healthy."},
+    {w:"vegetables",pos:"noun",def:"plants eaten as food",ex:"Eat your vegetables!"},
+    {w:"fruit",pos:"noun",def:"sweet food from plants",ex:"Fruit is good for you."},
+    {w:"sugar",pos:"noun",def:"sweet white substance (uncountable)",ex:"How much sugar do you want?"},
+    {w:"restaurant",pos:"noun",def:"a place where you eat and pay",ex:"Let's go to a restaurant."},
+    {w:"menu",pos:"noun",def:"list of food in a restaurant",ex:"Can I see the menu, please?"},
+    {w:"hungry",pos:"adj",def:"needing food",ex:"I am very hungry."},
+    {w:"thirsty",pos:"adj",def:"needing a drink",ex:"Are you thirsty?"},
+    {w:"delicious",pos:"adj",def:"tasting very good",ex:"This cake is delicious!"},
+    {w:"expensive",pos:"adj",def:"costing a lot of money",ex:"This restaurant is expensive."}
+  ],
+  functionWords:["some","any","much","many","a","an","no","how much","how many"],
+  examQuestions:[
+    {type:"mc",q:"'I need ___ milk.' (positive)",options:["any","a","some","many"],ans:2},
+    {type:"fill",q:"How ___ eggs do we have?",ans:"many"},
+    {type:"mc",q:"Which is uncountable?",options:["apple","egg","water","banana"],ans:2},
+    {type:"fill",q:"There aren't ___ tomatoes.",ans:"any"},
+    {type:"mc",q:"'How ___ does it cost?'",options:["many","much","some","any"],ans:1}
+  ]
+},
+{
+  id:6,title:"Shopping & Clothes",icon:"🛍️",
+  grammar:[
+    {heading:"Prices and Numbers",rule:"£/$/€ + number. Ask: How much is it? / How much are they?",
+     examples:["It costs five pounds.","How much is this shirt?","These shoes are forty euros.","That's too expensive!"]},
+    {heading:"Can I… / I'd like…",rule:"'Can I have…?' = requesting. 'I'd like…' = polite request",
+     examples:["Can I have a coffee, please?","I'd like this shirt in blue.","Can I try it on?","I'd like to pay by card."]},
+    {heading:"Comparative Adjectives",rule:"Short adj + -er + than. Long adj: more + adj + than",
+     examples:["This bag is cheaper than that one.","The red dress is more beautiful than the blue one.","He is taller than his brother."]}
+  ],
+  vocabulary:[
+    {w:"shop",pos:"noun",def:"a place where you buy things",ex:"I go to the shop every Saturday."},
+    {w:"buy",pos:"verb",def:"to get something by paying",ex:"She buys clothes online."},
+    {w:"sell",pos:"verb",def:"to give something for money",ex:"This shop sells books."},
+    {w:"pay",pos:"verb",def:"to give money for something",ex:"Can I pay by card?"},
+    {w:"cheap",pos:"adj",def:"not expensive, low price",ex:"This market is very cheap."},
+    {w:"expensive",pos:"adj",def:"costing a lot",ex:"Those shoes are expensive."},
+    {w:"price",pos:"noun",def:"how much something costs",ex:"What is the price?"},
+    {w:"shirt",pos:"noun",def:"a piece of clothing for the upper body",ex:"He wears a white shirt."},
+    {w:"dress",pos:"noun",def:"one-piece clothing for women",ex:"She has a beautiful dress."},
+    {w:"shoes",pos:"noun",def:"footwear",ex:"I need new shoes."},
+    {w:"jeans",pos:"noun",def:"blue denim trousers",ex:"She wears jeans every day."},
+    {w:"jacket",pos:"noun",def:"a short coat",ex:"It is cold — wear a jacket."},
+    {w:"colour",pos:"noun",def:"red, blue, green, etc.",ex:"What colour do you like?"},
+    {w:"size",pos:"noun",def:"how big or small something is",ex:"What size are you?"},
+    {w:"try on",pos:"phrasal v",def:"to put on clothes to see if they fit",ex:"Can I try on this dress?"},
+    {w:"receipt",pos:"noun",def:"paper showing what you bought",ex:"Keep your receipt."},
+    {w:"change",pos:"noun",def:"money returned after paying",ex:"Here is your change."},
+    {w:"market",pos:"noun",def:"a place where people sell goods",ex:"The market is open on Sundays."},
+    {w:"bigger",pos:"adj",def:"more large",ex:"Do you have a bigger size?"},
+    {w:"smaller",pos:"adj",def:"more small",ex:"This is too big — do you have a smaller one?"}
+  ],
+  functionWords:["how much","can I","I'd like","too","more","than","-er"],
+  examQuestions:[
+    {type:"mc",q:"'This jacket is ___ that one.' (cheaper)",options:["cheap than","more cheap than","cheaper than","cheaper"],ans:2},
+    {type:"fill",q:"___ I try this dress on? (polite request)",ans:"Can"},
+    {type:"mc",q:"'How much ___ these shoes?'",options:["is","are","am","do"],ans:1},
+    {type:"fill",q:"I'd ___ to pay by card, please.",ans:"like"},
+    {type:"mc",q:"Comparative of 'beautiful':",options:["beautifuler","more beautiful","beautifuller","most beautiful"],ans:1}
+  ]
+},
+{
+  id:7,title:"Free Time & Hobbies",icon:"🎨",
+  grammar:[
+    {heading:"Present Continuous",rule:"am/is/are + verb-ing = happening NOW",
+     examples:["I am reading a book.","She is watching TV.","They are playing football.","He is not working today."]},
+    {heading:"Present Continuous Questions",rule:"Am/Is/Are + subject + verb-ing?",
+     examples:["Are you listening?","Is she sleeping?","What are you doing?","Where are they going?"]},
+    {heading:"like/love/hate + -ing",rule:"like/love/enjoy/hate + verb-ing",
+     examples:["I love swimming.","She likes cooking.","He hates waking up early.","Do you enjoy reading?"]}
+  ],
+  vocabulary:[
+    {w:"read",pos:"verb",def:"to look at and understand written words",ex:"I read books every night."},
+    {w:"watch",pos:"verb",def:"to look at something for a period of time",ex:"She watches films on weekends."},
+    {w:"listen to",pos:"phrasal v",def:"to hear something with attention",ex:"He listens to music every day."},
+    {w:"play",pos:"verb",def:"to do sport/game for fun",ex:"They play football on Saturdays."},
+    {w:"swim",pos:"verb",def:"to move through water",ex:"I swim twice a week."},
+    {w:"cook",pos:"verb",def:"to prepare food with heat",ex:"She loves cooking Italian food."},
+    {w:"draw",pos:"verb",def:"to make pictures with a pencil",ex:"He draws portraits."},
+    {w:"dance",pos:"verb",def:"to move to music",ex:"They dance at parties."},
+    {w:"sing",pos:"verb",def:"to make music with your voice",ex:"She sings beautifully."},
+    {w:"travel",pos:"verb",def:"to go to other places",ex:"They love to travel."},
+    {w:"hobby",pos:"noun",def:"something you do for fun in your free time",ex:"My hobby is painting."},
+    {w:"sport",pos:"noun",def:"a physical activity with rules",ex:"Football is a popular sport."},
+    {w:"football",pos:"noun",def:"a team sport with a round ball",ex:"He plays football every Sunday."},
+    {w:"music",pos:"noun",def:"sounds played or sung for pleasure",ex:"I love listening to music."},
+    {w:"film",pos:"noun",def:"a movie",ex:"We watched a great film last night."},
+    {w:"game",pos:"noun",def:"an activity with rules and winners",ex:"Do you like video games?"},
+    {w:"weekend",pos:"noun",def:"Saturday and Sunday",ex:"I relax on the weekend."},
+    {w:"free time",pos:"phrase",def:"time when you are not working",ex:"What do you do in your free time?"},
+    {w:"exciting",pos:"adj",def:"making you feel interested and happy",ex:"Football is exciting!"},
+    {w:"boring",pos:"adj",def:"not interesting",ex:"She finds maths boring."}
+  ],
+  functionWords:["am","is","are","-ing","like","love","enjoy","hate"],
+  examQuestions:[
+    {type:"mc",q:"'She ___ (read) a book now.'",options:["reads","is reading","read","reading"],ans:1},
+    {type:"fill",q:"I love ___ (swim) in the sea.",ans:"swimming"},
+    {type:"mc",q:"'What ___ you doing?'",options:["do","does","are","is"],ans:2},
+    {type:"fill",q:"They are ___ (play) football.",ans:"playing"},
+    {type:"mc",q:"'He ___ not working today.'",options:["do","does","is","are"],ans:2}
+  ]
+},
+{
+  id:8,title:"Getting Around",icon:"🗺️",
+  grammar:[
+    {heading:"Prepositions of Direction",rule:"to (destination) · from (origin) · into/out of · through · along · past · across",
+     examples:["Go to the park.","Turn left at the traffic lights.","Walk along the river.","Go through the tunnel.","The supermarket is past the bank."]},
+    {heading:"Asking for Directions",rule:"Excuse me, how do I get to…? · Turn left/right · Go straight on · It's on your left/right",
+     examples:["Excuse me, where is the station?","Turn left at the corner.","Go straight on for 200 metres.","It's on your right, next to the bank."]},
+    {heading:"Transport Vocabulary",rule:"travel by + transport (no article)  ·  go on foot / walk",
+     examples:["I go to work by bus.","She travels by train.","They go by car.","He walks to school."]}
+  ],
+  vocabulary:[
+    {w:"left",pos:"noun/adj",def:"the direction opposite to right",ex:"Turn left at the traffic lights."},
+    {w:"right",pos:"noun/adj",def:"the direction opposite to left",ex:"The bank is on your right."},
+    {w:"straight on",pos:"phrase",def:"continue without turning",ex:"Go straight on for 100 metres."},
+    {w:"corner",pos:"noun",def:"the point where two roads meet",ex:"Turn left at the corner."},
+    {w:"traffic lights",pos:"noun",def:"red/amber/green lights controlling traffic",ex:"Stop at the traffic lights."},
+    {w:"bus",pos:"noun",def:"a large vehicle for passengers",ex:"I take the bus to school."},
+    {w:"train",pos:"noun",def:"vehicle that travels on rails",ex:"The train to London takes 2 hours."},
+    {w:"car",pos:"noun",def:"a motor vehicle with four wheels",ex:"They travel by car."},
+    {w:"taxi",pos:"noun",def:"a car you hire with a driver",ex:"We took a taxi to the airport."},
+    {w:"station",pos:"noun",def:"where trains stop",ex:"The station is near the centre."},
+    {w:"bus stop",pos:"noun",def:"where buses stop for passengers",ex:"Wait at the bus stop."},
+    {w:"airport",pos:"noun",def:"where planes take off and land",ex:"The airport is outside the city."},
+    {w:"map",pos:"noun",def:"a drawing of roads and places",ex:"Use a map to find the way."},
+    {w:"street",pos:"noun",def:"a road in a town with buildings",ex:"I live on this street."},
+    {w:"road",pos:"noun",def:"a way between places",ex:"This road goes to the city."},
+    {w:"walk",pos:"verb",def:"to move on foot",ex:"I walk to school every day."},
+    {w:"drive",pos:"verb",def:"to operate a car",ex:"She drives to work."},
+    {w:"take",pos:"verb",def:"to use (transport)",ex:"He takes the bus."},
+    {w:"near",pos:"prep",def:"not far from",ex:"The shop is near here."},
+    {w:"far",pos:"adj",def:"a long distance away",ex:"Is the station far from here?"}
+  ],
+  functionWords:["to","from","into","out of","through","along","past","across","by","on"],
+  examQuestions:[
+    {type:"mc",q:"'Excuse me, ___ is the station?'",options:["what","where","who","when"],ans:1},
+    {type:"fill",q:"Go ___ on for 200 metres.",ans:"straight"},
+    {type:"mc",q:"'She goes to work ___ bus.'",options:["on","in","by","to"],ans:2},
+    {type:"fill",q:"Turn ___ at the traffic lights.",ans:"left"},
+    {type:"mc",q:"'Walk ___ the park.' (beside it)",options:["through","along","into","from"],ans:1}
+  ]
+},
+{
+  id:9,title:"My Past — Simple Past",icon:"🕰️",
+  grammar:[
+    {heading:"Simple Past — Regular Verbs",rule:"verb + -ed (or -d if verb ends in e)",
+     examples:["I walked to school yesterday.","She worked late last night.","They watched a film.","He played football."]},
+    {heading:"Simple Past — Irregular Verbs",rule:"Many common verbs change completely: go→went, eat→ate, see→saw, have→had, be→was/were",
+     examples:["I went to the park yesterday.","She ate pizza for dinner.","We saw a great film.","He had a good time.","I was tired.","They were late."]},
+    {heading:"Simple Past — Negative & Questions",rule:"did not (didn't) + base verb · Did + subject + base verb?",
+     examples:["I didn't go to school yesterday.","She didn't eat breakfast.","Did you watch the film? — Yes, I did.","Did he call you? — No, he didn't."]},
+    {heading:"Past Time Expressions",rule:"yesterday · last (week/month/year) · ago (2 days ago) · in (1990)",
+     examples:["I went to Paris last year.","She called me two hours ago.","He was born in 2001.","They met yesterday."]}
+  ],
+  vocabulary:[
+    {w:"yesterday",pos:"adv",def:"the day before today",ex:"I stayed home yesterday."},
+    {w:"last week",pos:"phrase",def:"the week before this one",ex:"She visited us last week."},
+    {w:"ago",pos:"adv",def:"before now",ex:"He left two hours ago."},
+    {w:"went",pos:"verb",def:"past of 'go'",ex:"They went to the beach."},
+    {w:"ate",pos:"verb",def:"past of 'eat'",ex:"She ate pasta for lunch."},
+    {w:"saw",pos:"verb",def:"past of 'see'",ex:"I saw a great film."},
+    {w:"had",pos:"verb",def:"past of 'have'",ex:"We had a wonderful time."},
+    {w:"was",pos:"verb",def:"past of 'am/is'",ex:"He was very tired."},
+    {w:"were",pos:"verb",def:"past of 'are'",ex:"They were at the party."},
+    {w:"got",pos:"verb",def:"past of 'get'",ex:"I got a new phone."},
+    {w:"came",pos:"verb",def:"past of 'come'",ex:"She came home late."},
+    {w:"said",pos:"verb",def:"past of 'say'",ex:"He said 'hello'."},
+    {w:"walked",pos:"verb",def:"past of 'walk'",ex:"We walked to the market."},
+    {w:"played",pos:"verb",def:"past of 'play'",ex:"The children played in the park."},
+    {w:"visited",pos:"verb",def:"past of 'visit'",ex:"She visited her grandmother."},
+    {w:"enjoyed",pos:"verb",def:"past of 'enjoy'",ex:"I enjoyed the concert."},
+    {w:"holiday",pos:"noun",def:"a time when you don't work or study",ex:"We had a great holiday."},
+    {w:"trip",pos:"noun",def:"a journey to a place",ex:"The trip was wonderful."},
+    {w:"before",pos:"prep",def:"earlier than",ex:"I called before lunch."},
+    {w:"after",pos:"prep",def:"later than",ex:"We went for a walk after dinner."}
+  ],
+  functionWords:["did","didn't","was","were","yesterday","last","ago","before","after"],
+  examQuestions:[
+    {type:"mc",q:"Past of 'go' is:",options:["goed","goes","went","gone"],ans:2},
+    {type:"fill",q:"She ___ (not go) to school yesterday.",ans:"didn't go"},
+    {type:"mc",q:"'___ you watch the film?' — 'Yes, I ___.'",options:["Do / do","Did / did","Was / was","Are / are"],ans:1},
+    {type:"fill",q:"They ___ (be) very happy.",ans:"were"},
+    {type:"mc",q:"'He called me two hours ___.'",options:["before","last","ago","since"],ans:2}
+  ]
+}
+],
+
+whQuestions:[
+  {w:"Who",icon:"👤",meaning:"Asks about a person",usage:"Use 'Who' when you want to know the identity of a person.",
+   examples:["Who is your teacher?","Who are you?","Who called me?","Who made this cake?"],
+   mistakes:["Don't say 'Who is your name?' — say 'What is your name?'"]},
+  {w:"What",icon:"❓",meaning:"Asks about a thing, idea, or action",usage:"Use 'What' for things, objects, and information.",
+   examples:["What is your name?","What do you do?","What time is it?","What is this?"],
+   mistakes:["Don't say 'What is your age?' — say 'How old are you?'"]},
+  {w:"Where",icon:"📍",meaning:"Asks about a place or location",usage:"Use 'Where' for places.",
+   examples:["Where do you live?","Where is the station?","Where are you from?","Where are my keys?"],
+   mistakes:["Don't confuse 'Where' (place) with 'When' (time)."]},
+  {w:"When",icon:"📅",meaning:"Asks about time",usage:"Use 'When' for time, dates, and days.",
+   examples:["When is your birthday?","When does the film start?","When did you arrive?","When are you free?"],
+   mistakes:["Don't say 'When time?' — say 'What time?'"]},
+  {w:"Why",icon:"🤔",meaning:"Asks for a reason",usage:"Use 'Why' to ask for an explanation. Answer with 'Because…'",
+   examples:["Why are you late?","Why do you study English?","Why is she sad?","Why don't you come?"],
+   mistakes:["Always answer 'Why?' with 'Because…'"]},
+  {w:"Which",icon:"🔀",meaning:"Asks to choose between options",usage:"Use 'Which' when there are limited options.",
+   examples:["Which colour do you prefer?","Which bus goes to the centre?","Which is your bag?","Which day is best?"],
+   mistakes:["Use 'Which' for limited choices; use 'What' for open questions."]},
+  {w:"How",icon:"⚙️",meaning:"Asks about the way something is done",usage:"'How' asks about method, condition, or degree.",
+   examples:["How are you?","How do I get to the station?","How do you spell that?","How does this work?"],
+   mistakes:["'How' alone doesn't ask about quantity — use 'How much' or 'How many'."]},
+  {w:"How much",icon:"💰",meaning:"Asks about quantity (uncountable) or price",usage:"Use 'How much' with uncountable nouns and prices.",
+   examples:["How much does it cost?","How much water do you drink?","How much sugar do you need?","How much is the ticket?"],
+   mistakes:["'How much' is NOT for countable things — say 'How many apples?'"]},
+  {w:"How many",icon:"🔢",meaning:"Asks about quantity (countable)",usage:"Use 'How many' with countable nouns.",
+   examples:["How many students are there?","How many brothers do you have?","How many days in a week?","How many books do you read?"],
+   mistakes:["'How many' needs a PLURAL noun: 'How many apples?' (not 'apple')"]},
+  {w:"How long",icon:"⏱️",meaning:"Asks about duration or length",usage:"Use 'How long' for time or physical length.",
+   examples:["How long does the journey take?","How long have you lived here?","How long is this road?","How long is the film?"],
+   mistakes:["Don't confuse with 'How far?' which asks about distance."]},
+  {w:"How often",icon:"🔁",meaning:"Asks about frequency",usage:"Use 'How often' to ask how many times something happens.",
+   examples:["How often do you exercise?","How often does the bus come?","How often do you eat out?","How often do you visit?"],
+   mistakes:["Answer with: every day, twice a week, rarely, never, etc."]}
+],
+
+prepositions:{
+  time:[
+    {prep:"at",rule:"at + specific time",ex:["at 8 o'clock","at midnight","at noon","at the weekend"]},
+    {prep:"on",rule:"on + day/date",ex:["on Monday","on 5th June","on my birthday","on Christmas Day"]},
+    {prep:"in",rule:"in + month/year/season/part of day",ex:["in January","in 2005","in summer","in the morning"]},
+    {prep:"by",rule:"by = not later than",ex:["Finish it by Friday.","Be here by 6 pm."]},
+    {prep:"until",rule:"until = up to a time",ex:["I work until 5 pm.","She stayed until midnight."]},
+    {prep:"from…to",rule:"from = start, to = end",ex:["I work from 9 to 5.","The shop is open from Monday to Friday."]},
+    {prep:"since",rule:"since = from a past point until now",ex:["I have lived here since 2015.","She has been a teacher since 2010."]},
+    {prep:"for",rule:"for = a period of time",ex:["I waited for two hours.","She has worked here for ten years."]},
+    {prep:"during",rule:"during = throughout an event/period",ex:["It rained during the night.","He slept during the film."]},
+    {prep:"before",rule:"before = earlier than",ex:["Wash your hands before dinner.","I arrived before you."]},
+    {prep:"after",rule:"after = later than",ex:["We went home after the party.","Call me after 6 pm."]}
+  ],
+  place:[
+    {prep:"in",rule:"in = inside / enclosed space",ex:["in the box","in the room","in London","in the car"]},
+    {prep:"on",rule:"on = surface / position",ex:["on the table","on the wall","on the floor","on the bus"]},
+    {prep:"at",rule:"at = specific point/location",ex:["at the door","at school","at home","at the station"]},
+    {prep:"next to",rule:"immediately beside",ex:["The bank is next to the café.","Sit next to me."]},
+    {prep:"between",rule:"in the middle of two things",ex:["The market is between the park and the school."]},
+    {prep:"behind",rule:"at the back of",ex:["The car is behind the house.","She is behind you."]},
+    {prep:"in front of",rule:"at the front/facing side of",ex:["The bus stop is in front of the school."]},
+    {prep:"near",rule:"not far from",ex:["My house is near the park.","Is there a café near here?"]},
+    {prep:"above",rule:"higher than",ex:["The lamp is above the table.","The flat is above the shop."]},
+    {prep:"below",rule:"lower than",ex:["The basement is below the ground floor."]}
+  ],
+  direction:[
+    {prep:"to",rule:"to = destination",ex:["Go to the park.","I'm going to school."]},
+    {prep:"from",rule:"from = starting point",ex:["I come from Brazil.","The train from London."]},
+    {prep:"into",rule:"into = entering",ex:["Walk into the room.","She went into the shop."]},
+    {prep:"out of",rule:"out of = leaving",ex:["He walked out of the building.","Take the book out of the bag."]},
+    {prep:"through",rule:"through = passing inside",ex:["Walk through the park.","Drive through the tunnel."]},
+    {prep:"along",rule:"along = beside / following the length",ex:["Walk along the river.","Drive along this road."]}
+  ],
+  other:[
+    {prep:"with",rule:"accompanying / using",ex:["I am with my friends.","She wrote with a pencil."]},
+    {prep:"about",rule:"concerning / on the topic of",ex:["Tell me about yourself.","A book about animals."]},
+    {prep:"of",rule:"belonging / part of",ex:["a cup of tea","the name of the street","a piece of cake"]},
+    {prep:"like",rule:"similar to",ex:["She looks like her mother.","It tastes like chicken."]},
+    {prep:"as",rule:"in the role of / equally",ex:["He works as a doctor.","as big as a house"]}
+  ]
+},
+
+essentials:{
+  articles:[
+    {art:"a",rule:"before singular countable nouns starting with a consonant sound",ex:["a book","a car","a university (y-sound)"]},
+    {art:"an",rule:"before singular countable nouns starting with a vowel sound",ex:["an apple","an hour (h is silent)","an umbrella"]},
+    {art:"the",rule:"when both speaker and listener know which one; unique things",ex:["the sun","the teacher (we know who)","Close the door."]},
+    {art:"Ø (no article)",rule:"before plural/uncountable nouns in general; before names of people, countries, languages",ex:["I like music.","She speaks English.","Water is important."]}
+  ],
+  contractions:[
+    ["I am","I'm"],["you are","you're"],["he is","he's"],["she is","she's"],["it is","it's"],
+    ["we are","we're"],["they are","they're"],["is not","isn't"],["are not","aren't"],
+    ["do not","don't"],["does not","doesn't"],["did not","didn't"],["cannot","can't"],
+    ["will not","won't"],["I will","I'll"],["I would","I'd"],["I have","I've"]
+  ],
+  greetings:[
+    {phrase:"Good morning",use:"Before noon",ex:"Good morning, class!"},
+    {phrase:"Good afternoon",use:"12pm–6pm",ex:"Good afternoon, Mr. Smith."},
+    {phrase:"Good evening",use:"After 6pm",ex:"Good evening! Welcome."},
+    {phrase:"Good night",use:"When leaving at night or sleeping",ex:"Good night! Sleep well."},
+    {phrase:"How are you?",use:"Asking how someone feels",ex:"Hi! How are you? — I'm fine, thanks."},
+    {phrase:"Nice to meet you",use:"First meeting",ex:"Nice to meet you, Aye Aye."},
+    {phrase:"Excuse me",use:"Getting attention / passing someone",ex:"Excuse me, where is the bank?"},
+    {phrase:"I'm sorry",use:"Apologising",ex:"I'm sorry I am late."},
+    {phrase:"You're welcome",use:"Response to thank you",ex:"Thank you! — You're welcome!"},
+    {phrase:"See you later",use:"Informal farewell",ex:"Bye! See you later."}
+  ],
+  topVerbs:[
+    {v:"be",p:"was/were",pp:"been",d:"to exist"},
+    {v:"have",p:"had",pp:"had",d:"to possess"},
+    {v:"do",p:"did",pp:"done",d:"to perform"},
+    {v:"say",p:"said",pp:"said",d:"to speak"},
+    {v:"go",p:"went",pp:"gone",d:"to move"},
+    {v:"get",p:"got",pp:"got/gotten",d:"to obtain / become"},
+    {v:"make",p:"made",pp:"made",d:"to create"},
+    {v:"know",p:"knew",pp:"known",d:"to have knowledge"},
+    {v:"think",p:"thought",pp:"thought",d:"to use your mind"},
+    {v:"come",p:"came",pp:"come",d:"to move toward"},
+    {v:"see",p:"saw",pp:"seen",d:"to perceive with eyes"},
+    {v:"want",p:"wanted",pp:"wanted",d:"to desire"},
+    {v:"look",p:"looked",pp:"looked",d:"to direct your eyes"},
+    {v:"use",p:"used",pp:"used",d:"to employ"},
+    {v:"find",p:"found",pp:"found",d:"to discover"},
+    {v:"give",p:"gave",pp:"given",d:"to provide"},
+    {v:"tell",p:"told",pp:"told",d:"to inform"},
+    {v:"work",p:"worked",pp:"worked",d:"to do a job"},
+    {v:"call",p:"called",pp:"called",d:"to phone / name"},
+    {v:"try",p:"tried",pp:"tried",d:"to attempt"},
+    {v:"ask",p:"asked",pp:"asked",d:"to request / question"},
+    {v:"need",p:"needed",pp:"needed",d:"to require"},
+    {v:"feel",p:"felt",pp:"felt",d:"to experience emotion"},
+    {v:"become",p:"became",pp:"become",d:"to start to be"},
+    {v:"leave",p:"left",pp:"left",d:"to go away from"},
+    {v:"put",p:"put",pp:"put",d:"to place"},
+    {v:"mean",p:"meant",pp:"meant",d:"to signify"},
+    {v:"keep",p:"kept",pp:"kept",d:"to continue / retain"},
+    {v:"let",p:"let",pp:"let",d:"to allow"},
+    {v:"begin",p:"began",pp:"begun",d:"to start"},
+    {v:"show",p:"showed",pp:"shown",d:"to display"},
+    {v:"hear",p:"heard",pp:"heard",d:"to perceive sound"},
+    {v:"play",p:"played",pp:"played",d:"to do sport / game"},
+    {v:"run",p:"ran",pp:"run",d:"to move fast on foot"},
+    {v:"live",p:"lived",pp:"lived",d:"to exist / reside"},
+    {v:"write",p:"wrote",pp:"written",d:"to put words on paper"},
+    {v:"sit",p:"sat",pp:"sat",d:"to be on a seat"},
+    {v:"stand",p:"stood",pp:"stood",d:"to be upright"},
+    {v:"lose",p:"lost",pp:"lost",d:"to no longer have"},
+    {v:"pay",p:"paid",pp:"paid",d:"to give money"},
+    {v:"meet",p:"met",pp:"met",d:"to see for the first time"},
+    {v:"bring",p:"brought",pp:"brought",d:"to carry here"},
+    {v:"buy",p:"bought",pp:"bought",d:"to purchase"},
+    {v:"eat",p:"ate",pp:"eaten",d:"to consume food"},
+    {v:"drink",p:"drank",pp:"drunk",d:"to consume liquid"},
+    {v:"read",p:"read",pp:"read",d:"to understand written words"},
+    {v:"sleep",p:"slept",pp:"slept",d:"to rest"},
+    {v:"walk",p:"walked",pp:"walked",d:"to move on foot"},
+    {v:"open",p:"opened",pp:"opened",d:"to make not closed"}
+  ],
+  numbers:{
+    cardinal:["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","one hundred"],
+    ordinal:["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth","twentieth","thirtieth","hundredth"],
+    days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    timeExpressions:["in the morning","in the afternoon","in the evening","at night","at noon","at midnight","half past three","quarter past four","quarter to five","o'clock"]
+  },
+  punctuation:[
+    {mark:".",name:"Full Stop / Period",use:"End of a statement sentence",ex:"I live in London."},
+    {mark:"?",name:"Question Mark",use:"End of a direct question",ex:"Where do you live?"},
+    {mark:"!",name:"Exclamation Mark",use:"Surprise, strong feeling, commands",ex:"What a great day! Stop!"},
+    {mark:",",name:"Comma",use:"Separate items in a list; before conjunctions",ex:"I have apples, bananas, and oranges."},
+    {mark:"'",name:"Apostrophe",use:"Contractions; possessive 's",ex:"I'm (I am). Zaw Zaw's book."},
+    {mark:":",name:"Colon",use:"Before a list or explanation",ex:"I need: milk, eggs, bread."}
+  ],
+  sentencePatterns:[
+    {name:"Present Simple (+)",pattern:"Subject + base verb (+s/es for he/she/it) + object",ex:"She drinks coffee every morning."},
+    {name:"Present Simple (–)",pattern:"Subject + don't/doesn't + base verb",ex:"He doesn't eat meat."},
+    {name:"Present Simple (?)",pattern:"Do/Does + subject + base verb?",ex:"Do you live here?"},
+    {name:"Present Continuous (+)",pattern:"Subject + am/is/are + verb-ing",ex:"I am reading a book."},
+    {name:"Simple Past (+)",pattern:"Subject + verb-ed / irregular past",ex:"She went to Paris."},
+    {name:"Simple Past (–)",pattern:"Subject + didn't + base verb",ex:"He didn't come."},
+    {name:"There is/are",pattern:"There is + singular · There are + plural",ex:"There is a cat. There are two dogs."}
+  ]
+}
+};
+
+// ═══════════════════════════════════════════════════════════════
+// BURMESE TRANSLATIONS
+// ═══════════════════════════════════════════════════════════════
+const BUR={
+  // Ch1
+  "hello":"မင်္ဂလာပါ","goodbye":"နှုတ်ဆက်ပါ","hi":"ဟိုင်း (informal)","bye":"ဘိုင်း (informal)",
+  "name":"နာမည်","student":"ကျောင်းသား / ကျောင်းသူ","teacher":"ဆရာ / ဆရာမ","friend":"သူငယ်ချင်း",
+  "please":"ကျေးဇူးပြုပြီး","thank you":"ကျေးဇူးတင်ပါတယ်","sorry":"တောင်းပန်ပါတယ်",
+  "yes":"ဟုတ်ကဲ့","no":"မဟုတ်ဘူး","nice":"ကောင်းမွန်","meet":"တွေ့ဆုံ","from":"မှ / ကနေ",
+  "country":"နိုင်ငံ","city":"မြို့ကြီး","today":"ယနေ့","morning":"မနက်ခင်း",
+  // Ch2
+  "tall":"အရပ်မြင့်","short":"အရပ်တို","big":"ကြီးမား","small":"သေးငယ်",
+  "old":"အသက်ကြီး / ဟောင်းနွမ်း","young":"ငယ်ရွယ်","beautiful":"လှပ","ugly":"ရုပ်ဆိုး",
+  "happy":"ပျော်ရွှင်","sad":"ဝမ်းနည်း","tired":"ပင်ပန်း","hungry":"ဆာလောင်",
+  "hair":"ဆံပင်","eye":"မျက်လုံး","man":"ယောက်ျား","woman":"မိန်းမ",
+  "boy":"ကောင်လေး","girl":"မိန်းကလေး","person":"လူ","people":"လူများ",
+  // Ch3
+  "mother":"အမေ","father":"အဖေ","sister":"ညီမ / နှမ","brother":"ညီ / နောင်",
+  "grandmother":"အဘွား","grandfather":"အဘိုး","daughter":"သမီး","son":"သား",
+  "aunt":"အဒေါ် / မမ","uncle":"ဦးလေး","cousin":"ဝမ်းကွဲ","wife":"ဇနီး",
+  "husband":"ခင်ပွန်း","baby":"ကလေးငယ်","age":"အသက်","year":"နှစ်",
+  "family":"မိသားစု","married":"လက်ထပ်ပြီး","only":"တစ်ဦးတည်း",
+  // Ch4
+  "house":"အိမ်","flat":"တိုက်ခန်း","room":"အခန်း","kitchen":"မီးဖိုချောင်",
+  "bedroom":"အိပ်ခန်း","bathroom":"ရေချိုးခန်း","living room":"ဧည့်ခန်း","garden":"ဥယျာဉ်",
+  "door":"တံခါး","window":"ပြတင်းပေါက်","table":"စားပွဲ","chair":"ကုလားထိုင်",
+  "sofa":"ဆိုဖာ","bed":"အိပ်ရာ","lamp":"မီးဆိုင်း","floor":"ကြမ်းပြင်",
+  "wall":"နံရံ","address":"လိပ်စာ","near":"နီး","next to":"ဘေးတွင်",
+  // Ch5
+  "wake up":"နိုးထ","get up":"ထ","have breakfast":"မနက်စာစား","go to work":"အလုပ်သွား",
+  "start":"စတင်","finish":"ပြီးဆုံး","lunch":"နေ့လည်စာ","dinner":"ညစာ","sleep":"အိပ်",
+  "always":"အမြဲတမ်း","usually":"ပုံမှန်","often":"မကြာမကြာ",
+  "sometimes":"တစ်ခါတစ်ရံ","never":"ဘယ်တော့မှ မ","every":"တိုင်း",
+  "day":"နေ့","week":"အပတ်","evening":"ညနေ","night":"ည",
+  // Ch6
+  "apple":"ပန်းသီး","banana":"ငှက်ပျောသီး","bread":"မုန့်ပေါင်း","milk":"နို့",
+  "water":"ရေ","coffee":"ကော်ဖီ","tea":"လက်ဖက်ရည်","egg":"ကြက်ဥ",
+  "meat":"အသား","fish":"ငါး","rice":"ထမင်း / ဆန်","vegetables":"ဟင်းသီးဟင်းရွက်",
+  "fruit":"သစ်သီးဝလံ","sugar":"သကြား","restaurant":"စားသောက်ဆိုင်","menu":"မီနူး",
+  "thirsty":"ရေဆာ","delicious":"အရသာရှိ","expensive":"ဈေးကြီး",
+  // Ch7
+  "shop":"ဆိုင်","buy":"ဝယ်","sell":"ရောင်း","pay":"ပေး / ပိုက်ဆံပေး",
+  "cheap":"ဈေးသက်သာ","price":"ဈေးနှုန်း","shirt":"အင်္ကျီ","dress":"ဝတ်စုံ",
+  "shoes":"ဖိနပ်","jeans":"ဂျင်းဘောင်းဘီ","jacket":"ကျင်တပ်","colour":"အရောင်",
+  "size":"အရွယ်အစား","try on":"ဝတ်ကြည့်","receipt":"ပြေစာ","change":"အကြွေ",
+  "market":"ဈေးကွက်","bigger":"ပိုကြီး","smaller":"ပိုသေး",
+  // Ch8
+  "read":"ဖတ်","watch":"ကြည့်","listen to":"နားထောင်","play":"ကစား","swim":"ရေကူး",
+  "cook":"ချက်ပြုတ်","draw":"ပုံဆွဲ","dance":"ကခုန်","sing":"သီချင်းဆို","travel":"ခရီးသွား",
+  "hobby":"ဝါသနာ","sport":"အားကစား","football":"ဘောလုံး","music":"ဂီတ",
+  "film":"ရုပ်ရှင်","game":"ဂိမ်း","weekend":"စနေ / တနင်္ဂနွေ","free time":"အားလပ်ချိန်",
+  "exciting":"စိတ်လှုပ်ရှားဖွယ်","boring":"ငွေ့ရှောင်ဖွယ်",
+  // Ch9
+  "left":"ဘယ်ဘက်","right":"ညာဘက်","straight on":"တည့်တည့်","corner":"ထောင့်",
+  "traffic lights":"မီးပွိုင့်","bus":"ဘတ်စကား","train":"ရထား","car":"ကား","taxi":"တက္ကစီ",
+  "station":"ဘူတာ","bus stop":"ဘတ်စကားမှတ်တိုင်","airport":"လေဆိပ်","map":"မြေပုံ",
+  "street":"လမ်း","road":"ကားလမ်း","walk":"လမ်းလျှောက်","drive":"မောင်း",
+  "take":"စီး (ယာဉ်)","far":"ဝေး",
+  // Ch10
+  "yesterday":"မနေ့က","last week":"ပြီးခဲ့သောအပတ်","ago":"ကြာပြီ",
+  "went":"သွားခဲ့ (go ၏ past)","ate":"စားခဲ့ (eat ၏ past)","saw":"မြင်ခဲ့ (see ၏ past)",
+  "had":"ရှိခဲ့ (have ၏ past)","was":"ဖြစ်ခဲ့ (am/is ၏ past)","were":"ဖြစ်ကြ (are ၏ past)",
+  "got":"ရခဲ့ (get ၏ past)","came":"လာခဲ့ (come ၏ past)","said":"ပြောခဲ့ (say ၏ past)",
+  "walked":"လျှောက်ခဲ့ (walk ၏ past)","played":"ကစားခဲ့ (play ၏ past)",
+  "visited":"သွားရောက်ခဲ့ (visit ၏ past)","enjoyed":"ခံစားခဲ့ (enjoy ၏ past)",
+  "holiday":"ရုံးပိတ်ရက်","trip":"ခရီး","before":"မတိုင်မီ","after":"ပြီးနောက်"
+};
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+const S = {
+  view:'chapter', chapter:0, tab:'grammar',
+  theme:localStorage.getItem('theme')||'light',
+  fontSize:localStorage.getItem('fontSize')||'medium',
+  favourites:JSON.parse(localStorage.getItem('favs')||'[]'),
+  history:JSON.parse(localStorage.getItem('hist')||'[]'),
+  progress:JSON.parse(localStorage.getItem('prog')||'{}'),
+  notes:JSON.parse(localStorage.getItem('notes')||'{}'),
+  bookmarks:JSON.parse(localStorage.getItem('bm')||'[]'),
+  examState:null
+};
+const FONT_SIZES={small:'14px',medium:'16px',large:'19px'};
+function save(){
+  localStorage.setItem('theme',S.theme);
+  localStorage.setItem('fontSize',S.fontSize);
+  localStorage.setItem('favs',JSON.stringify(S.favourites));
+  localStorage.setItem('hist',JSON.stringify(S.history));
+  localStorage.setItem('prog',JSON.stringify(S.progress));
+  localStorage.setItem('notes',JSON.stringify(S.notes));
+  localStorage.setItem('bm',JSON.stringify(S.bookmarks));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SPEECH
+// ═══════════════════════════════════════════════════════════════
+function speak(text){
+  if(!('speechSynthesis' in window)){toast('Speech not supported in this browser');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.85; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+function spkBtn(text,size='1rem'){
+  return `<button class="speak-btn" style="font-size:${size}" onclick="speak(${JSON.stringify(text)})" title="Pronounce">🔊</button>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════════
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FAVOURITES
+// ═══════════════════════════════════════════════════════════════
+function toggleFav(word,def,ex){
+  const i=S.favourites.findIndex(f=>f.w===word);
+  if(i===-1){S.favourites.push({w:word,def,ex});toast('★ Added to favourites');}
+  else{S.favourites.splice(i,1);toast('Removed from favourites');}
+  save();
+  document.getElementById('fav-count').textContent=S.favourites.length;
+  document.querySelectorAll(`.fav-btn[data-word="${word}"]`).forEach(b=>{
+    b.classList.toggle('active',S.favourites.some(f=>f.w===word));
+    b.textContent=S.favourites.some(f=>f.w===word)?'★ Saved':'☆ Save';
+  });
+}
+function isFav(word){return S.favourites.some(f=>f.w===word);}
+
+// ═══════════════════════════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════════════════════════
+function doSearch(q){
+  q=q.trim().toLowerCase();
+  if(!q)return renderMain();
+  const results=[];
+  DATA.chapters.forEach((ch,ci)=>{
+    ch.vocabulary.forEach(v=>{
+      if(v.w.toLowerCase().includes(q)||v.def.toLowerCase().includes(q)){
+        results.push({...v,chapter:ch.title,chapterIdx:ci});
+      }
+    });
+  });
+  // log history
+  if(q.length>1){
+    S.history.unshift({q,count:results.length,ts:new Date().toISOString()});
+    S.history=S.history.slice(0,50);save();
+  }
+  const el=document.getElementById('main');
+  if(!results.length){el.innerHTML=`<div class="card"><p style="color:var(--text3)">No results for "<strong>${q}</strong>"</p></div>`;return;}
+  el.innerHTML=`<div class="card"><h2>Results for "${q}" — ${results.length} found</h2></div>`+
+  results.map(r=>`
+    <div class="search-result" onclick="showView('chapter',${r.chapterIdx})">
+      <div class="sr-word">${r.w} ${spkBtn(r.w)}</div>
+      <div style="font-size:.82rem;color:var(--text2);margin:.1rem 0">${r.def}</div>
+      <div class="sr-meta">📖 ${r.chapter} · <em>${r.ex}</em></div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DAILY WORD
+// ═══════════════════════════════════════════════════════════════
+function getDailyWord(){
+  const all=DATA.chapters.flatMap(c=>c.vocabulary);
+  const day=Math.floor(Date.now()/86400000);
+  return all[day%all.length];
+}
+function showDailyWord(){
+  const dw=getDailyWord();
+  const el=document.getElementById('daily-word-badge');
+  el.textContent=`⭐ ${dw.w}`;
+  el.onclick=()=>{
+    toast(`Today: "${dw.w}" — ${dw.def}`);
+    speak(dw.w+'. '+dw.def+'. Example: '+dw.ex);
+  };
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════════════════════════
+function markProgress(chapterIdx,pct){
+  S.progress[chapterIdx]=Math.max(S.progress[chapterIdx]||0,pct);save();
+  updateProgressUI();
+}
+function updateProgressUI(){
+  const total=DATA.chapters.length;
+  const done=Object.values(S.progress).reduce((a,v)=>a+v,0);
+  const pct=Math.round(done/total);
+  const el=document.getElementById('overall-progress');
+  const pt=document.getElementById('overall-pct');
+  if(el){el.style.width=pct+'%';}
+  if(pt){pt.textContent=pct+'% complete';}
+  document.querySelectorAll('.progress-dot').forEach((d,i)=>{
+    d.classList.toggle('done',(S.progress[i]||0)>=50);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showView(view,chapterIdx){
+  S.view=view;
+  if(chapterIdx!==undefined)S.chapter=chapterIdx;
+  S.tab='grammar';
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  renderSidebar();
+  renderMain();
+}
+function showTab(tab){
+  S.tab=tab;
+  renderMain();
+  if(tab==='vocabulary')markProgress(S.chapter,25);
+  if(tab==='grammar')markProgress(S.chapter,10);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER SIDEBAR
+// ═══════════════════════════════════════════════════════════════
+function renderSidebar(){
+  const nav=document.getElementById('chapter-nav');
+  nav.innerHTML=DATA.chapters.map((ch,i)=>`
+    <button class="nav-item ${S.view==='chapter'&&S.chapter===i?'active':''}" onclick="showView('chapter',${i})">
+      <span class="ni">${ch.icon}</span>
+      <span style="flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ch.title}</span>
+      <span class="progress-dot ${(S.progress[i]||0)>=50?'done':''}"></span>
+    </button>`).join('');
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    const ov=b.getAttribute('onclick')||'';
+    if(S.view!=='chapter'&&ov.includes(`'${S.view}'`))b.classList.add('active');
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER MAIN
+// ═══════════════════════════════════════════════════════════════
+function renderMain(){
+  const m=document.getElementById('main');
+  if(S.view==='chapter')m.innerHTML=renderChapter();
+  else if(S.view==='wh')m.innerHTML=renderWH();
+  else if(S.view==='prep')m.innerHTML=renderPrep();
+  else if(S.view==='essentials')m.innerHTML=renderEssentials();
+  else if(S.view==='favourites')m.innerHTML=renderFavourites();
+  else if(S.view==='history')m.innerHTML=renderHistory();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CHAPTER VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderChapter(){
+  const ch=DATA.chapters[S.chapter];
+  const tabs=['grammar','vocabulary','functions','notes','exam'];
+  const tabLabels={grammar:'📝 Grammar',vocabulary:'🔤 Vocabulary',functions:'🔗 Function Words',notes:'📓 My Notes',exam:'🧪 Mini Exam'};
+  return `
+  <div class="tab-bar">
+    ${tabs.map(t=>`<button class="tab-btn ${S.tab===t?'active':''}" onclick="showTab('${t}')">${tabLabels[t]}</button>`).join('')}
+  </div>
+  <div class="card" style="border-left:4px solid var(--primary)">
+    <h2>${ch.icon} ${ch.title}</h2>
+    <div style="font-size:.83rem;color:var(--text3)">${ch.vocabulary.length} words · ${ch.grammar.length} grammar topics</div>
+  </div>
+  ${S.tab==='grammar'?renderGrammar(ch):
+    S.tab==='vocabulary'?renderVocabulary(ch):
+    S.tab==='functions'?renderFunctions(ch):
+    S.tab==='notes'?renderNotes():
+    renderExam(ch)}`;
+}
+
+function renderGrammar(ch){
+  return ch.grammar.map(g=>`
+    <div class="card">
+      <h2>${g.heading}</h2>
+      <div class="grammar-rule">${g.rule}</div>
+      <h3>Examples</h3>
+      ${g.examples.map(e=>`
+        <div class="example-row">
+          <span class="example-en">${e}</span>
+          ${spkBtn(e)}
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function renderVocabulary(ch){
+  return `<div class="vocab-grid">${ch.vocabulary.map(v=>`
+    <div class="vocab-card">
+      <div class="vocab-word">
+        ${v.w}
+        <span class="vocab-pos">${v.pos}</span>
+        ${spkBtn(v.w,'1.1rem')}
+      </div>
+      ${BUR[v.w]?`<div style="font-size:.88rem;color:var(--accent);font-weight:600;margin:.25rem 0 .1rem">🇲🇲 ${BUR[v.w]}</div>`:''}
+      <div class="vocab-def">${v.def}</div>
+      <div class="vocab-ex">"${v.ex}"</div>
+      <div class="vocab-actions">
+        <button class="speak-btn" onclick="speak(${JSON.stringify(v.ex)})">🔊 Example</button>
+        <button class="fav-btn ${isFav(v.w)?'active':''}" data-word="${v.w}"
+          onclick="toggleFav(${JSON.stringify(v.w)},${JSON.stringify(v.def)},${JSON.stringify(v.ex)})">
+          ${isFav(v.w)?'★ Saved':'☆ Save'}
+        </button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function renderFunctions(ch){
+  return `<div class="card">
+    <h2>🔗 Function Words — ${DATA.chapters[S.chapter].title}</h2>
+    <p style="margin-bottom:1rem">These small but important words hold sentences together.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+      ${ch.functionWords.map(fw=>`
+        <div style="display:flex;align-items:center;gap:.3rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .9rem">
+          <strong style="color:var(--primary);font-size:1rem">${fw}</strong>
+          ${spkBtn(fw)}
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderNotes(){
+  const key=S.chapter;
+  const val=S.notes[key]||'';
+  return `<div class="card">
+    <h2>📓 My Notes — ${DATA.chapters[key].title}</h2>
+    <p style="font-size:.85rem;color:var(--text3);margin-bottom:.75rem">Write your own notes here. They are saved automatically.</p>
+    <textarea class="notes-area" id="notes-ta" placeholder="Write something here…" oninput="saveNote(${key})">${val}</textarea>
+    <div style="font-size:.78rem;color:var(--text3);margin-top:.4rem">✅ Auto-saved</div>
+  </div>`;
+}
+function saveNote(key){
+  S.notes[key]=document.getElementById('notes-ta').value;save();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EXAM (FLASHCARDS)
+// ═══════════════════════════════════════════════════════════════
+function renderExam(ch){
+  if(!S.examState){
+    return `<div class="card" style="text-align:center;padding:2rem">
+      <div style="font-size:2.5rem;margin-bottom:.75rem">🧪</div>
+      <h2>Mini Exam — ${ch.title}</h2>
+      <p style="color:var(--text2);margin:.5rem 0 1.5rem">${ch.examQuestions.length} questions on this chapter</p>
+      <button onclick="startExam()" style="background:var(--primary);color:#fff;border:none;border-radius:12px;padding:.8rem 2rem;font-size:1rem;cursor:pointer;font-weight:600">Start Exam</button>
+    </div>`;
+  }
+  const es=S.examState;
+  if(es.done){
+    const pct=Math.round(es.score/es.total*100);
+    markProgress(S.chapter,pct>=70?80:40);
+    return `<div class="card" style="text-align:center;padding:2rem">
+      <div style="font-size:3rem">${pct>=80?'🏆':pct>=60?'👍':'💪'}</div>
+      <h2 style="margin:.5rem 0">Score: ${es.score}/${es.total}</h2>
+      <div style="font-size:1.5rem;font-weight:700;color:${pct>=70?'var(--accent)':'var(--red)'}">${pct}%</div>
+      <p style="color:var(--text2);margin:.75rem 0 1.5rem">${pct>=80?'Excellent!':pct>=60?'Good job! Keep practising.':'Keep studying — you can do it!'}</p>
+      <button onclick="S.examState=null;renderMain()" style="background:var(--primary);color:#fff;border:none;border-radius:12px;padding:.7rem 1.8rem;font-size:.95rem;cursor:pointer;font-weight:600;margin:.25rem">Try Again</button>
+      <button onclick="S.examState=null;showTab('vocabulary')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:.7rem 1.8rem;font-size:.95rem;cursor:pointer;font-weight:600;margin:.25rem">Review Words</button>
+    </div>`;
+  }
+  const q=ch.examQuestions[es.current];
+  return `<div class="card">
+    <div class="fc-progress">Question ${es.current+1} of ${es.total} · Score: ${es.score}</div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${(es.current/es.total)*100}%"></div></div>
+    <h2 style="margin:1rem 0 .75rem">${q.q}</h2>
+    ${q.type==='mc'?renderMC(q):renderFill(q)}
+  </div>`;
+}
+function renderMC(q){
+  return q.options.map((o,i)=>`
+    <button class="mc-option" onclick="answerMC(${i},${q.ans})">${o}</button>`).join('');
+}
+function renderFill(q){
+  return `<input type="text" id="fill-in" placeholder="Type your answer…" style="width:100%;border:2px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-size:1rem;background:var(--surface2);color:var(--text);outline:none;margin-bottom:.75rem" onkeydown="if(event.key==='Enter')answerFill(${JSON.stringify(q.ans)})">
+  <button onclick="answerFill(${JSON.stringify(q.ans)})" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:.65rem 1.5rem;font-size:.95rem;cursor:pointer;font-weight:600">Check</button>`;
+}
+function startExam(){
+  const ch=DATA.chapters[S.chapter];
+  S.examState={current:0,score:0,total:ch.examQuestions.length,done:false};
+  renderMain();
+}
+function answerMC(selected,correct){
+  const btns=document.querySelectorAll('.mc-option');
+  btns[correct].classList.add('correct');
+  if(selected!==correct)btns[selected].classList.add('wrong');
+  else S.examState.score++;
+  btns.forEach(b=>b.onclick=null);
+  setTimeout(nextQ,1200);
+}
+function answerFill(correctRaw){
+  const correct=correctRaw.toLowerCase().trim();
+  const val=(document.getElementById('fill-in').value||'').toLowerCase().trim();
+  const ok=val===correct||correct.split('/').map(s=>s.trim()).includes(val);
+  if(ok){S.examState.score++;toast('✅ Correct!');}
+  else toast(`❌ Answer: ${correctRaw}`);
+  setTimeout(nextQ,1200);
+}
+function nextQ(){
+  S.examState.current++;
+  if(S.examState.current>=S.examState.total)S.examState.done=true;
+  renderMain();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// W/H QUESTIONS VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderWH(){
+  return `<div class="card"><h2>❓ W/H Question Words</h2>
+    <p style="color:var(--text2)">Essential question words for A1 English. Learn each one with examples and common mistakes.</p></div>`+
+  DATA.whQuestions.map(wh=>`
+    <div class="card">
+      <h2>${wh.icon} ${wh.w} ${spkBtn(wh.w,'1rem')}</h2>
+      <div style="background:var(--primary);color:#fff;border-radius:8px;padding:.5rem 1rem;display:inline-block;font-size:.85rem;margin-bottom:.75rem">${wh.meaning}</div>
+      <p style="font-size:.88rem;color:var(--text2);margin-bottom:.75rem">💡 ${wh.usage}</p>
+      <h3>Examples</h3>
+      ${wh.examples.map(e=>`<div class="example-row"><span class="example-en">${e}</span>${spkBtn(e)}</div>`).join('')}
+      <h3>⚠️ Common Mistake</h3>
+      ${wh.mistakes.map(m=>`<div style="background:rgba(242,92,92,.08);border-left:3px solid var(--red);padding:.5rem .75rem;border-radius:0 6px 6px 0;font-size:.85rem;color:var(--text2)">${m}</div>`).join('')}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PREPOSITIONS VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderPrep(){
+  const sections=[
+    {key:'time',title:'⏰ Prepositions of Time'},
+    {key:'place',title:'📍 Prepositions of Place'},
+    {key:'direction',title:'➡️ Prepositions of Direction'},
+    {key:'other',title:'🔗 Other Function Words'}
+  ];
+  return `<div class="card"><h2>🔗 Prepositions & Function Words</h2>
+    <p style="color:var(--text2)">High-frequency words that beginners need most. Study each one with usage rules and examples.</p></div>`+
+  sections.map(s=>`
+    <div class="card">
+      <h2>${s.title}</h2>
+      <table class="ref-table">
+        <thead><tr><th>Word</th><th>Usage Rule</th><th>Examples</th></tr></thead>
+        <tbody>
+          ${DATA.prepositions[s.key].map(p=>`
+            <tr>
+              <td><strong style="color:var(--primary);font-size:1.05rem">${p.prep}</strong> ${spkBtn(p.prep)}</td>
+              <td><span class="pattern-box">${p.rule}</span></td>
+              <td>${p.ex.map(e=>`<div style="margin:.15rem 0;font-size:.82rem">${e} ${spkBtn(e)}</div>`).join('')}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ESSENTIALS VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderEssentials(){
+  const e=DATA.essentials;
+  return `
+  <div class="card"><h2>✨ A1 Essentials</h2><p style="color:var(--text2)">Everything a beginner needs in one place.</p></div>
+  <div class="card">
+    <h2>📰 Articles: a / an / the / Ø</h2>
+    ${e.articles.map(a=>`
+      <div style="margin:.75rem 0;padding:.75rem;background:var(--surface2);border-radius:10px">
+        <strong style="color:var(--primary);font-size:1.1rem">${a.art} </strong>
+        <span style="font-size:.85rem;color:var(--text2)">${a.rule}</span>
+        <div style="margin-top:.35rem">${a.ex.map(ex=>`<span class="essential-chip">${ex} ${spkBtn(ex)}</span>`).join('')}</div>
+      </div>`).join('')}
+  </div>
+  <div class="card">
+    <h2>✂️ Contractions</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem">
+      ${e.contractions.map(([full,short])=>`
+        <div style="background:var(--surface2);border-radius:8px;padding:.5rem .75rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem">
+          <span style="color:var(--text2)">${full}</span>
+          <span>→</span>
+          <strong style="color:var(--primary)">${short} ${spkBtn(short)}</strong>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h2>👋 Greetings & Everyday Expressions</h2>
+    <table class="ref-table">
+      <thead><tr><th>Expression</th><th>When to Use</th><th>Example</th></tr></thead>
+      <tbody>
+        ${e.greetings.map(g=>`
+          <tr>
+            <td><strong>${g.phrase}</strong> ${spkBtn(g.phrase)}</td>
+            <td style="font-size:.8rem">${g.use}</td>
+            <td style="font-size:.82rem;font-style:italic">${g.ex} ${spkBtn(g.ex)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>🔢 Numbers, Days & Months</h2>
+    <h3>Cardinal Numbers</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem">
+      ${e.numbers.cardinal.map((n,i)=>`<span class="essential-chip"><strong style="color:var(--primary)">${i+1}</strong> = ${n} ${spkBtn(n)}</span>`).join('')}
+    </div>
+    <h3>Days of the Week</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem">
+      ${e.numbers.days.map(d=>`<span class="essential-chip">${d} ${spkBtn(d)}</span>`).join('')}
+    </div>
+    <h3>Months of the Year</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem">
+      ${e.numbers.months.map(m=>`<span class="essential-chip">${m} ${spkBtn(m)}</span>`).join('')}
+    </div>
+    <h3>Time Expressions</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem">
+      ${e.numbers.timeExpressions.map(t=>`<span class="essential-chip">${t} ${spkBtn(t)}</span>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <h2>📐 Basic Sentence Patterns</h2>
+    ${e.sentencePatterns.map(p=>`
+      <div style="margin:.6rem 0;padding:.75rem;background:var(--surface2);border-radius:10px">
+        <strong style="color:var(--text)">${p.name}</strong>
+        <div class="grammar-rule" style="margin:.3rem 0">${p.pattern}</div>
+        <div class="example-row">
+          <span class="example-en" style="color:var(--accent)">${p.ex}</span>
+          ${spkBtn(p.ex)}
+        </div>
+      </div>`).join('')}
+  </div>
+  <div class="card">
+    <h2>📌 Punctuation Basics</h2>
+    <table class="ref-table">
+      <thead><tr><th>Symbol</th><th>Name</th><th>Use</th><th>Example</th></tr></thead>
+      <tbody>
+        ${e.punctuation.map(p=>`
+          <tr>
+            <td style="font-size:1.5rem;text-align:center">${p.mark}</td>
+            <td><strong>${p.name}</strong></td>
+            <td style="font-size:.82rem">${p.use}</td>
+            <td style="font-size:.82rem;font-style:italic">${p.ex} ${spkBtn(p.ex)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>📋 Top 50 A1 Verbs</h2>
+    <table class="verb-table">
+      <thead><tr><th>Verb</th><th>Past</th><th>Past Participle</th><th>Meaning</th><th></th></tr></thead>
+      <tbody>
+        ${e.topVerbs.map(v=>`
+          <tr>
+            <td><strong>${v.v}</strong></td>
+            <td>${v.p}</td>
+            <td>${v.pp}</td>
+            <td style="color:var(--text3)">${v.d}</td>
+            <td>${spkBtn(v.v+', '+v.p+', '+v.pp)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FAVOURITES VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderFavourites(){
+  if(!S.favourites.length){
+    return `<div class="fav-empty"><div class="fe-icon">⭐</div><h2>No favourites yet</h2><p style="color:var(--text3);margin-top:.5rem">Tap ☆ Save on any word to save it here.</p></div>`;
+  }
+  return `<div class="card"><h2>⭐ Favourites (${S.favourites.length})</h2></div>
+  <div class="vocab-grid">
+    ${S.favourites.map(f=>`
+      <div class="vocab-card">
+        <div class="vocab-word">${f.w} ${spkBtn(f.w,'1.1rem')}</div>
+        <div class="vocab-def">${f.def}</div>
+        <div class="vocab-ex">"${f.ex}" ${spkBtn(f.ex)}</div>
+        <div class="vocab-actions">
+          <button class="fav-btn active" onclick="toggleFav(${JSON.stringify(f.w)},${JSON.stringify(f.def)},${JSON.stringify(f.ex)})">★ Remove</button>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HISTORY VIEW
+// ═══════════════════════════════════════════════════════════════
+function renderHistory(){
+  if(!S.history.length){
+    return `<div class="card"><h2>🕐 Search History</h2><p style="color:var(--text3)">No searches yet.</p></div>`;
+  }
+  return `<div class="card" style="display:flex;align-items:center;justify-content:space-between">
+    <h2>🕐 Search History</h2>
+    <button onclick="S.history=[];save();renderMain()" style="border:1px solid var(--border);background:none;border-radius:8px;padding:.35rem .75rem;font-size:.8rem;cursor:pointer;color:var(--text3)">Clear</button>
+  </div>`+
+  S.history.map(h=>`
+    <div class="search-result" onclick="document.getElementById('search-input').value=${JSON.stringify(h.q)};doSearch(${JSON.stringify(h.q)})">
+      <div class="sr-word">${h.q}</div>
+      <div class="sr-meta">${h.count} result${h.count!==1?'s':''} · ${new Date(h.ts).toLocaleDateString()}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════════
+let fontCycle=['small','medium','large'];
+document.getElementById('font-btn').onclick=()=>{
+  const idx=fontCycle.indexOf(S.fontSize);
+  S.fontSize=fontCycle[(idx+1)%3];
+  document.documentElement.style.setProperty('--fs',FONT_SIZES[S.fontSize]);
+  save();toast('Font: '+S.fontSize);
+};
+const THEMES=['light','paper','dark'];
+const THEME_ICONS={light:'🌙',paper:'🌿',dark:'☀️'};
+const THEME_LABELS={light:'Light',paper:'Paper',dark:'Dark'};
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('theme-btn');
+  btn.textContent=THEME_ICONS[t];
+  btn.title=`Theme: ${THEME_LABELS[t]} — click to switch`;
+}
+document.getElementById('theme-btn').onclick=()=>{
+  S.theme=THEMES[(THEMES.indexOf(S.theme)+1)%3];
+  applyTheme(S.theme);
+  save();
+  toast('Theme: '+THEME_LABELS[S.theme]);
+};
+
+// Search
+let searchDebounce;
+document.getElementById('search-input').addEventListener('input',e=>{
+  clearTimeout(searchDebounce);
+  searchDebounce=setTimeout(()=>{
+    if(e.target.value.trim())doSearch(e.target.value);
+    else renderMain();
+  },350);
+});
+document.getElementById('search-input').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.target.value='';renderMain();}
+});
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+applyTheme(S.theme);
+document.documentElement.style.setProperty('--fs',FONT_SIZES[S.fontSize]);
+document.getElementById('fav-count').textContent=S.favourites.length;
+showDailyWord();
+renderSidebar();
+renderMain();
+updateProgressUI();
+</script>
+</body>
+</html>
